@@ -35,6 +35,15 @@ cd string-calculator-tdd
 npm install
 ```
 
+## 🚀 Running the Application
+
+Run the demo application:
+```bash
+npm start
+```
+
+This will compile the TypeScript code and run a demonstration of all the string calculator features.
+
 ## 🧪 Running Tests
 
 Run all tests:

@@ -13,5 +13,9 @@ describe('String Calculator', () => {
     it('should return sum for two numbers', () => {
       expect(add('1,5')).toBe(6);
     });
+
+    it('should return sum for multiple numbers', () => {
+      expect(add('1,2,3,4,5')).toBe(15);
+    });
   });
 });

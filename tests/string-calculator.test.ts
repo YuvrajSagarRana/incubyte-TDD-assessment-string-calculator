@@ -29,5 +29,9 @@ describe('String Calculator', () => {
     it('should throw error for negative numbers', () => {
       expect(() => add('-1')).toThrow('negative numbers not allowed -1');
     });
+
+    it('should show all negative numbers in error message', () => {
+      expect(() => add('2,-4,3,-5')).toThrow('negative numbers not allowed -4,-5');
+    });
   });
 });

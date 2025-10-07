@@ -9,5 +9,9 @@ describe('String Calculator', () => {
     it('should return the number itself for single number', () => {
       expect(add('1')).toBe(1);
     });
+
+    it('should return sum for two numbers', () => {
+      expect(add('1,5')).toBe(6);
+    });
   });
 });

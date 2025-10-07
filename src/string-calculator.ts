@@ -3,25 +3,35 @@ export function add(numbers: string): number {
     return 0;
   }
   
-  let delimiter = ',';
-  let numbersToProcess = numbers;
+  const { delimiter, numbersToProcess } = extractDelimiterAndNumbers(numbers);
+  const numberArray = parseNumbers(numbersToProcess, delimiter);
+  validateNoNegativeNumbers(numberArray);
   
-  // Check for custom delimiter
-  if (numbers.startsWith('//')) {
-    const delimiterEnd = numbers.indexOf('\n');
-    delimiter = numbers.substring(2, delimiterEnd);
-    numbersToProcess = numbers.substring(delimiterEnd + 1);
+  return numberArray.reduce((sum, num) => sum + num, 0);
+}
+
+function extractDelimiterAndNumbers(input: string): { delimiter: string; numbersToProcess: string } {
+  const defaultDelimiter = ',';
+  
+  if (!input.startsWith('//')) {
+    return { delimiter: defaultDelimiter, numbersToProcess: input };
   }
   
-  // Replace newlines with the current delimiter to normalize
-  const normalizedNumbers = numbersToProcess.replace(/\n/g, delimiter);
-  const numberArray = normalizedNumbers.split(delimiter).map(num => parseInt(num));
+  const delimiterEnd = input.indexOf('\n');
+  const customDelimiter = input.substring(2, delimiterEnd);
+  const numbersToProcess = input.substring(delimiterEnd + 1);
   
-  // Check for negative numbers
-  const negativeNumbers = numberArray.filter(num => num < 0);
+  return { delimiter: customDelimiter, numbersToProcess };
+}
+
+function parseNumbers(numbersToProcess: string, delimiter: string): number[] {
+  const normalizedNumbers = numbersToProcess.replace(/\n/g, delimiter);
+  return normalizedNumbers.split(delimiter).map(num => parseInt(num));
+}
+
+function validateNoNegativeNumbers(numbers: number[]): void {
+  const negativeNumbers = numbers.filter(num => num < 0);
   if (negativeNumbers.length > 0) {
     throw new Error(`negative numbers not allowed ${negativeNumbers.join(',')}`);
   }
-  
-  return numberArray.reduce((sum, num) => sum + num, 0);
 }

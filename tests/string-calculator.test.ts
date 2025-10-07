@@ -25,5 +25,9 @@ describe('String Calculator', () => {
     it('should support custom delimiter', () => {
       expect(add('//;\n1;2')).toBe(3);
     });
+
+    it('should throw error for negative numbers', () => {
+      expect(() => add('-1')).toThrow('negative numbers not allowed -1');
+    });
   });
 });

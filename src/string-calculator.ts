@@ -16,5 +16,12 @@ export function add(numbers: string): number {
   // Replace newlines with the current delimiter to normalize
   const normalizedNumbers = numbersToProcess.replace(/\n/g, delimiter);
   const numberArray = normalizedNumbers.split(delimiter).map(num => parseInt(num));
+  
+  // Check for negative numbers
+  const negativeNumbers = numberArray.filter(num => num < 0);
+  if (negativeNumbers.length > 0) {
+    throw new Error(`negative numbers not allowed ${negativeNumbers.join(',')}`);
+  }
+  
   return numberArray.reduce((sum, num) => sum + num, 0);
 }
